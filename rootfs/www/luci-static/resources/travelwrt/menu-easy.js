@@ -6,7 +6,7 @@
  * Menu of the easy view (#72, #183): the dropdown TravelWrt with the pages that matter on the road
  * (Start first), the dashboard, and the switch to the advanced view with the full LuCI menu.
  * This only changes what the menu shows; every page stays reachable by its address.
- * The advanced view (menu-travelwrt-advanced) takes the same groups for its dropdown TravelWrt.
+ * The advanced view (travelwrt/menu-advanced) takes the same groups for its dropdown TravelWrt.
  */
 
 /* in groups (#232): a group head is a string, the pages below it are [path, title] */

@@ -61,5 +61,5 @@ has "$(S mount mtdblock0)" 'No USB drive' "nothing but USB partitions can be mou
 
 R=$ROOT/rootfs/usr/libexec/rpcd/travelwrt-storage
 sh "$R" list | python3 -c 'import json,sys; json.load(sys.stdin)' && ok "rpcd list is JSON" || fail "rpcd list"
-grep -q "admin/travel/storage" "$ROOT/rootfs/www/luci-static/resources/menu-travelwrt-easy.js" && ok "in the menu of both views" || fail "menu"
+grep -q "admin/travel/storage" "$ROOT/rootfs/www/luci-static/resources/travelwrt/menu-easy.js" && ok "in the menu of both views" || fail "menu"
 exit $FAIL

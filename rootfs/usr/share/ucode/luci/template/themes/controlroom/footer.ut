@@ -3,7 +3,9 @@
 	   openwrt-mango2, whose feed the image lists with its release tag (mango2-feed), "based on" the
 	   OpenWrt release it is made of; on plain OpenWrt it names OpenWrt as before. The release of
 	   the add-on packages and the update hint are on the start page (router tile) and under Updates. */
-	import { readfile } from 'fs';
+	import { access, readfile } from 'fs';
+	/* the easy and the advanced view come with luci-app-travelwrt; without it LuCI's own menu */
+	const travel = access('/www/luci-static/resources/travelwrt/menu-easy.js');
 	const m2feed = match(readfile('/etc/apk/repositories.d/mango2.list') ?? '', /(^|\n)https:\/\/([A-Za-z0-9-]+)\.github\.io\/openwrt-mango2\/(v[0-9][A-Za-z0-9._-]*)\//);
 	const m2ver = m2feed ? m2feed[3] : null;
 	const m2url = m2feed ? `https://github.com/${m2feed[2]}/openwrt-mango2/releases/tag/${m2ver}` : null;
@@ -30,6 +32,9 @@
 			</span>
 			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
 		</footer>
+		{% if (!travel): %}
+		<script>L.require('menu-bootstrap');</script>
+		{% else %}
 		<script>
 			/* easy view (#72): a short menu with the pages that matter on the road; advanced: the full
 			   LuCI menu. Remembered per browser; only the menu changes, not what can be opened. */
@@ -38,7 +43,7 @@
 				try { mode = window.localStorage.getItem('travelwrt-mode') || 'easy'; } catch (e) {}
 				var easy = (mode !== 'advanced');
 				document.documentElement.setAttribute('data-travelwrt-mode', easy ? 'easy' : 'advanced');
-				L.require(easy ? 'menu-travelwrt-easy' : 'menu-travelwrt-advanced');
+				L.require(easy ? 'travelwrt.menu-easy' : 'travelwrt.menu-advanced');
 				var a = document.getElementById('travelwrt-mode');
 				/* the easy menu has its own entry "Advanced view"; the button leads back from the full menu */
 				if (!a || easy) return;
@@ -52,6 +57,7 @@
 				});
 			})();
 		</script>
+		{% endif %}
 		{% endif %}
 	</body>
 </html>

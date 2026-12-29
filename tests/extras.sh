@@ -696,7 +696,7 @@ for p, e in menu.items():
     if e['action']['type'] == 'view':
         assert os.path.exists(r + 'www/luci-static/resources/view/' + e['action']['path'] + '.js'), p
     for d in e.get('depends', {}).get('acl', []): assert d in acl or d == 'luci-app-gl-upgrade', d
-easy = open(r + 'www/luci-static/resources/menu-travelwrt-easy.js').read()
+easy = open(r + 'www/luci-static/resources/travelwrt/menu-easy.js').read()
 for p in ('devices', 'guest-wifi', 'more', 'diagnose'): assert 'admin/travel/' + p in easy, p
 PY
 if command -v node >/dev/null 2>&1; then

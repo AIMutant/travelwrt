@@ -2,7 +2,7 @@
 'require baseclass';
 'require ui';
 'require menu-bootstrap';
-'require menu-travelwrt-easy as easy';
+'require travelwrt.menu-easy as easy';
 
 /*
  * Menu of the advanced view: LuCI's full menu (menu-bootstrap), with the dropdown TravelWrt in the

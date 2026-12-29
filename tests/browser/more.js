@@ -35,7 +35,7 @@ module.exports = async ({ go, check, text, shot, ev, click, sleep, dialogs, sh }
 	sh('mv /www/luci-static/resources/travelwrt/menu-easy.js /tmp/menu-easy.js');
 	await ev(`localStorage.setItem('travelwrt-mode', 'easy')`); await go('admin/status/overview'); await sleep(1500);
 	const menu = await ev(`document.querySelector('#topmenu').innerText`);
-	check(/Status/i.test(menu) && /System/i.test(menu) && !/Advanced view/.test(menu), 'theme alone: LuCI menu: ' + menu.replace(/\n/g, ' '));
+	check(/Status/i.test(menu) && /System/i.test(menu) && !/Advanced view/i.test(menu), 'theme alone: LuCI menu: ' + menu.replace(/\n/g, ' '));
 	check(await ev(`(() => { const a = document.getElementById('travelwrt-mode'); return !a || !a.offsetParent; })()`), 'theme alone: no view switch');
 	await shot('theme-alone');
 	sh('mv /tmp/menu-easy.js /www/luci-static/resources/travelwrt/menu-easy.js');

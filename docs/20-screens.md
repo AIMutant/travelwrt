@@ -13,7 +13,7 @@ Contents: [Menu](#the-menu) · [Start](#start) · [Wi-Fi uplink](#wi-fi-uplink) 
 
 ![The menu TravelWrt opened](images/screens/menu.png)
 
-The easy view has four entries: **TravelWrt**, a dropdown with all pages of this image, **Dashboard**, **Advanced view** and **Log out**. The menu comes from the menu files of the packages (`/usr/share/luci/menu.d/luci-app-travelwrt*.json` and the others); the theme only shows fewer of them. Which view a browser shows is kept in that browser (`localStorage`), not on the router. Details: [16. Easy view and advanced view](16-control-room-theme.md#easy-view-and-advanced-view).
+The easy view has four entries: **TravelWrt**, a dropdown with all pages of this image, **Dashboard**, **Advanced view** and **Log out**. The menu comes from the menu files of the packages (`/usr/share/luci/menu.d/luci-app-travelwrt*.json` and the others); the easy view of `luci-app-travelwrt` only shows fewer of them. Which view a browser shows is kept in that browser (`localStorage`), not on the router. Details: [16. Easy view and advanced view](16-control-room-theme.md#easy-view-and-advanced-view).
 
 ## Start
 
@@ -23,7 +23,7 @@ The easy view has four entries: **TravelWrt**, a dropdown with all pages of this
 |---|---|---|
 | 1 | **TravelWrt**: every page of this image, the same in the easy and the advanced view | `menu.d` of `luci-app-travelwrt`, `luci-app-travelwrt-sniffer`, `luci-app-gl-upgrade` |
 | 2 | **Dashboard**: LuCI's dashboard with the cards of this image | `luci-mod-dashboard`, [Dashboard](#dashboard) |
-| 3 | **Advanced view**: the full LuCI menu | the theme's header (`header.ut`), stored in the browser |
+| 3 | **Advanced view**: the full LuCI menu | `travelwrt/menu-easy.js` of `luci-app-travelwrt`, stored in the browser |
 | 4 | **Internet**: which way the router is online, with signal, address, gateway, DNS and the device (`2g-sta0` is the Wi-Fi uplink on 2.4 GHz); *Other Wi-Fi* leads to the Wi-Fi uplink | `travelwrt-uplink status`, netifd (`network.interface dump`); without internet a link to [Diagnose](#diagnose) |
 | 5 | **VPN**: *Protected* only when the server answered and all IPv4 goes through the tunnel; server, last handshake, traffic, kill switch; **Hotel login (5 min)** opens the kill switch; the switch in the head of the tile does what the slide switch does | `travelwrt-switch status` via the plugin `travelwrt` (`vpn`); the buttons call `travelwrt-killswitch open 5` and `travelwrt-switch override off`. [8. In LuCI](08-slide-switch.md#in-luci) |
 | 6 | **My Wi-Fi**: name, QR code to join, password only on request; *Change* leads to [My Wi-Fi](#my-wi-fi) | `/etc/config/wireless`; the QR code is made in the browser (`travelwrt/qrcode.js`) |

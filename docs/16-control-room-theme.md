@@ -68,7 +68,7 @@ In both views, and with every other theme, all pages of TravelWrt are in **one d
 | *System:* Updates | the online upgrade (also under **System ➔ Updates**) | `luci-app-gl-upgrade` |
 | *System:* Capture | packet capture | `luci-app-travelwrt-sniffer` |
 
-The group heads are drawn by this theme from the list in `travelwrt/menu-easy.js`, in the easy and in the advanced view (`travelwrt/menu-advanced.js` draws LuCI's full menu with `menu-bootstrap` and puts the same groups into the dropdown; pages of other packages under `admin/travel` follow under *More*). The paths do not change (`admin/travel/…`), and other themes show the same pages as a plain list in this order (the `order` of `menu.d`).
+The group heads come from `luci-app-travelwrt`, from the list in `travelwrt/menu-easy.js`, in the easy and in the advanced view (`travelwrt/menu-advanced.js` draws LuCI's full menu with `menu-bootstrap` and puts the same groups into the dropdown; pages of other packages under `admin/travel` follow under *More*). The paths do not change (`admin/travel/…`), and other themes show the same pages as a plain list in this order (the `order` of `menu.d`).
 
 **Its place in the advanced view:** first by default. The last entry of the dropdown, **Move TravelWrt to the end**, puts it after LuCI's menus (Status, System, Services, Network), and **Move TravelWrt to the front** back. Each browser remembers it (`localStorage`, like the view); the easy view always has it first. The old address of *VPN switch* (`admin/travel/vpn-switch`) opens *Tunnels ➔ Switch & kill switch*. On a phone (narrower than 600 px) the top bar of the easy view is one button **Menu** that opens the whole menu as a list ([#233](../../../issues/233)); the advanced view keeps LuCI's menu.
 

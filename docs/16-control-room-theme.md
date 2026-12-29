@@ -6,7 +6,7 @@ The default web interface theme of this image: a calm "control room" look on top
 
 > The pictures on this page are taken from the real pages with made-up data, not on a router ([how](12-building-ci-tests.md#screenshots)); only the login is still a mock-up. Every page with numbers and what is behind each point: [20. Every page explained](20-screens.md).
 
-The theme is the package `luci-theme-controlroom` on this repository's [package feed](07-packages.md#the-packages-of-this-image-and-apk-upgrade). It needs only LuCI, so it can be installed on its own, also on a router with [openwrt-mango2](03-flash.md#way-a-the-installer) (the installer offers it, on [other routers](03-flash.md#on-other-travel-routers) with OpenWrt 25.12 too); the easy view with the start page needs `luci-app-travelwrt` as well.
+The theme is the package `luci-theme-controlroom` on this repository's [package feed](07-packages.md#the-packages-of-this-image-and-apk-upgrade). It needs only LuCI, so it can be installed on its own, also on a router with [openwrt-mango2](03-flash.md#way-a-the-installer) (the installer offers it, on [other routers](03-flash.md#on-other-travel-routers) with OpenWrt 25.12 too); on its own it only changes the look and keeps LuCI's menu. The [easy and advanced view](#easy-view-and-advanced-view) with the start page come with `luci-app-travelwrt`.
 
 ## Variants
 
@@ -48,7 +48,7 @@ What it looks like:
 
 ## Easy view and advanced view
 
-The theme starts in the **easy view**, a short menu: **TravelWrt**, a dropdown with the pages that matter on the road in groups ([#232](../../../issues/232)): Start · *Internet*: Wi-Fi uplink, Diagnose · *My network*: Network map, My Wi-Fi, Guest Wi-Fi, Devices · *VPN*: VPN · *System*: More functions, Updates, Capture, **Dashboard** (LuCI's dashboard with the cards of this image) and **Advanced view**, which shows the full LuCI menu; there **Easy view** in the top bar goes back. After the login the router opens *TravelWrt ➔ Start*. Each browser remembers its choice. This changes only the menu; every page stays reachable by its address, and the password protects the router as before ([#72](../../../issues/72), [#183](../../../issues/183)). Other themes always show the full menu.
+With `luci-app-travelwrt` the menu of this theme starts in the **easy view**, a short menu: **TravelWrt**, a dropdown with the pages that matter on the road in groups ([#232](../../../issues/232)): Start · *Internet*: Wi-Fi uplink, Diagnose · *My network*: Network map, My Wi-Fi, Guest Wi-Fi, Devices · *VPN*: VPN · *System*: More functions, Updates, Capture, **Dashboard** (LuCI's dashboard with the cards of this image) and **Advanced view**, which shows the full LuCI menu; there **Easy view** in the top bar goes back. After the login the router opens *TravelWrt ➔ Start*. Each browser remembers its choice. This changes only the menu; every page stays reachable by its address, and the password protects the router as before ([#72](../../../issues/72), [#183](../../../issues/183)). Without the app, and with other themes, the menu is always the full one, without a view switch ([#317](../../../issues/317)).
 
 ### The menu TravelWrt
 
@@ -68,7 +68,7 @@ In both views, and with every other theme, all pages of TravelWrt are in **one d
 | *System:* Updates | the online upgrade (also under **System ➔ Updates**) | `luci-app-gl-upgrade` |
 | *System:* Capture | packet capture | `luci-app-travelwrt-sniffer` |
 
-The group heads are drawn by this theme from the list in `menu-travelwrt-easy.js`, in the easy and in the advanced view (`menu-travelwrt-advanced.js` draws LuCI's full menu with `menu-bootstrap` and puts the same groups into the dropdown; pages of other packages under `admin/travel` follow under *More*). The paths do not change (`admin/travel/…`), and other themes show the same pages as a plain list in this order (the `order` of `menu.d`).
+The group heads come from `luci-app-travelwrt`, from the list in `travelwrt/menu-easy.js`, in the easy and in the advanced view (`travelwrt/menu-advanced.js` draws LuCI's full menu with `menu-bootstrap` and puts the same groups into the dropdown; pages of other packages under `admin/travel` follow under *More*). The paths do not change (`admin/travel/…`), and other themes show the same pages as a plain list in this order (the `order` of `menu.d`).
 
 **Its place in the advanced view:** first by default. The last entry of the dropdown, **Move TravelWrt to the end**, puts it after LuCI's menus (Status, System, Services, Network), and **Move TravelWrt to the front** back. Each browser remembers it (`localStorage`, like the view); the easy view always has it first. The old address of *VPN switch* (`admin/travel/vpn-switch`) opens *Tunnels ➔ Switch & kill switch*. On a phone (narrower than 600 px) the top bar of the easy view is one button **Menu** that opens the whole menu as a list ([#233](../../../issues/233)); the advanced view keeps LuCI's menu.
 

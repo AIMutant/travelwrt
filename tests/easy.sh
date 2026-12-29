@@ -8,15 +8,18 @@ fail() { echo "FAIL $1"; FAIL=1; }
 
 U=$ROOT/rootfs/usr/share/ucode/luci/template/themes/controlroom
 R=$ROOT/rootfs/www/luci-static/resources
-grep -q 'L.require(easy ? .menu-travelwrt-easy. : .menu-travelwrt-advanced.)' "$U/footer.ut" && grep -q "'require menu-bootstrap'" "$R/menu-travelwrt-advanced.js" && ok "footer loads the easy or the full menu" || fail "footer loads the easy or the full menu"
+grep -q 'L.require(easy ? .travelwrt.menu-easy. : .travelwrt.menu-advanced.)' "$U/footer.ut" && grep -q "'require menu-bootstrap'" "$R/travelwrt/menu-advanced.js" && ok "footer loads the easy or the full menu" || fail "footer loads the easy or the full menu"
 grep -q "localStorage.getItem('travelwrt-mode') || 'easy'" "$U/footer.ut" && ok "easy view by default, remembered per browser" || fail "easy view by default"
+# the theme alone is only a theme: LuCI's menu, no views (they come with the app)
+grep -q "access('/www/luci-static/resources/travelwrt/menu-easy.js')" "$U/footer.ut" && grep -q "{% if (!travel): %}" "$U/footer.ut" && grep -q "L.require('menu-bootstrap')" "$U/footer.ut" && ok "without the app: LuCI's own menu" || fail "without the app: LuCI's own menu"
+! grep -q 'menu-\|resources/travelwrt' "$ROOT/packages/luci-theme-controlroom/files.list" && ok "the theme package carries no menu scripts" || fail "the theme package carries menu scripts"
 grep -q 'id="travelwrt-mode"' "$U/header.ut" && ok "header has the view switch" || fail "header has the view switch"
 grep -q "sprintf('%J'" "$U/footer.ut" && ok "texts in the footer script are JSON-quoted" || fail "texts in the footer script are JSON-quoted"
-[ -f "$R/menu-travelwrt-easy.js" ] && ok "easy menu renderer" || fail "easy menu renderer"
+[ -f "$R/travelwrt/menu-easy.js" ] && ok "easy menu renderer" || fail "easy menu renderer"
 
 # every page of the easy menu exists: in a menu file of the image or in LuCI itself
 known="admin/system/gl-upgrade admin/logout"
-for p in $(sed -n "s/^[[:space:]]*\['\(admin\/[^']*\)'.*/\1/p" "$R/menu-travelwrt-easy.js"); do
+for p in $(sed -n "s/^[[:space:]]*\['\(admin\/[^']*\)'.*/\1/p" "$R/travelwrt/menu-easy.js"); do
 	if grep -q "\"$p\"" "$ROOT"/rootfs/usr/share/luci/menu.d/*.json || case " $known " in *" $p "*) true ;; *) false ;; esac; then
 		ok "easy menu: $p exists"
 	else
@@ -95,8 +98,8 @@ for old in ("vpn", "tor", "tunnel"):
     assert menu["admin/travel/" + old]["action"] == {"type": "alias", "path": "admin/travel/tunnels"}, old
 assert menu["admin/travel/updates"]["action"] == {"type": "alias", "path": "admin/system/gl-upgrade"}
 PY
-grep -qF "here === path || here.indexOf(path + '/') === 0" "$R/menu-travelwrt-easy.js" && ok "easy menu: active by whole path segments" || fail "easy menu: active by whole path segments"
-for f in "$R"/view/travelwrt/*.js "$R"/view/dashboard/include/*.js "$R"/menu-travelwrt-easy.js; do
+grep -qF "here === path || here.indexOf(path + '/') === 0" "$R/travelwrt/menu-easy.js" && ok "easy menu: active by whole path segments" || fail "easy menu: active by whole path segments"
+for f in "$R"/view/travelwrt/*.js "$R"/view/dashboard/include/*.js "$R"/travelwrt/menu-easy.js; do
 	grep -qE "admin/(network|system|status|services)/travelwrt-" "$f" && fail "${f##*/}: links the old address" || ok "${f##*/}: links the Travel addresses"
 done
 

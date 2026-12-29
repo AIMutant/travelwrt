@@ -102,7 +102,7 @@ function page(reqpath, q) {
 (function() {
 	var easy = ${JSON.stringify(mode)} !== 'advanced';
 	document.documentElement.setAttribute('data-travelwrt-mode', easy ? 'easy' : 'advanced');
-	L.require(easy ? 'menu-travelwrt-easy' : 'menu-travelwrt-advanced');
+	L.require(easy ? 'travelwrt.menu-easy' : 'travelwrt.menu-advanced');
 	var a = document.getElementById('travelwrt-mode');
 	if (!a || easy) return;
 	a.textContent = 'Easy view'; a.title = 'Show only the main pages'; a.style.display = '';

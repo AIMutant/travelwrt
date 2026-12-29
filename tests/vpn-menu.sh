@@ -3,7 +3,7 @@
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 R=$ROOT/rootfs/www/luci-static/resources
 V=$R/view/travelwrt/tunnels.js
-M=$R/menu-travelwrt-easy.js
+M=$R/travelwrt/menu-easy.js
 CSS=$ROOT/rootfs/www/luci-static/controlroom/cascade.css
 FAIL=0
 ok()   { echo "ok   $1"; }
@@ -25,7 +25,7 @@ grep -q "p.start && p.configured" "$R/view/travelwrt/home.js" && grep -q "profil
 python3 - "$ROOT" <<'PY' && ok "menu: groups Internet (with Tunnels), My network, System; My Wi-Fi, no Basics" || fail "menu groups"
 import json, re, sys
 root = sys.argv[1]
-src = open(root + "/rootfs/www/luci-static/resources/menu-travelwrt-easy.js").read()
+src = open(root + "/rootfs/www/luci-static/resources/travelwrt/menu-easy.js").read()
 body = src[src.index("const TRAVEL = ["):src.index("];", src.index("const TRAVEL = ["))]
 items = re.findall(r"^\t(?:\['([^']+)', _\('([^']+)'\)\]|_\('([^']+)'\)),?$", body, re.M)
 seq = [("head", h) if h else (p, t) for p, t, h in items]

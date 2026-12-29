@@ -8,15 +8,15 @@ define Package/luci-theme-controlroom
   SECTION:=luci
   CATEGORY:=LuCI
   SUBMENU:=4. Themes
-  TITLE:=Control Room theme (dark, light, mono) with easy and advanced view
+  TITLE:=Control Room theme (dark, light, mono)
   DEPENDS:=+luci-base +luci-theme-bootstrap
   PKGARCH:=all
 endef
 
 define Package/luci-theme-controlroom/description
   A LuCI theme in four variants (follows the browser, dark, light, mono).
-  With luci-app-travelwrt its menu starts in an easy view with the main pages;
-  the full LuCI menu is one click away.
+  With luci-app-travelwrt installed, its menu has an easy view with the main
+  pages and an advanced view with the full LuCI menu.
 endef
 
 # on a running router (not in the ImageBuilder): LuCI and rpcd load the new pages, menus,

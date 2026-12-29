@@ -133,7 +133,7 @@ The pages for everything in travelwrt, a start page and the dashboard cards.
 | Diagnose | **TravelWrt ➔ Diagnose** | ![Diagnose](images/screens/diagnose.png) [every point](20-screens.md#diagnose) |
 | Dashboard cards: uplinks, VPN, finish setup | **Dashboard** (with `luci-mod-dashboard`) | ![Dashboard](images/screens/dashboard.png) [every point](20-screens.md#dashboard) |
 
-All pages are in the dropdown **TravelWrt** ([the menu TravelWrt](16-control-room-theme.md#the-menu-travelwrt)), the start page is its first entry, **Start**. With [luci-theme-controlroom](#luci-theme-controlroom) the menu starts in the easy view with these pages; **Advanced** shows the whole LuCI menu with the dropdown.
+All pages are in the dropdown **TravelWrt** ([the menu TravelWrt](16-control-room-theme.md#the-menu-travelwrt)), the start page is its first entry, **Start**. With [luci-theme-controlroom](#luci-theme-controlroom) as theme the menu starts in the easy view with these pages; **Advanced** shows the whole LuCI menu with the dropdown.
 
 **Behind the pages:** a ucode plugin of rpcd (`/usr/share/rpcd/ucode/travelwrt`, object `travelwrt-state`) that reads what the pages show when they open inside rpcd, rpcd plugins (`/usr/libexec/rpcd/travelwrt*`) that call the commands of travelwrt for everything else, and ACLs that allow exactly those calls. A LuCI user without the right of a page does not see it.
 
@@ -147,7 +147,7 @@ A LuCI theme in four variants: **controlroom** (follows the light or dark settin
 |---|---|---|
 | ![dark](images/screens/start.png) | ![light](images/screens/start-light.png) | ![mono](images/screens/start-mono.png) |
 
-At the install it becomes the theme once (`60-travelwrt-theme-controlroom`); choose another under **System ➔ System ➔ Language and Style**, it stays. Its stylesheets carry a version that changes with every image and `apk upgrade`, so the browser does not keep old ones ([#173](../../../issues/173)). Needs only LuCI: it can be installed alone on any OpenWrt 25.12, without the travel functions.
+At the install it becomes the theme once (`60-travelwrt-theme-controlroom`); choose another under **System ➔ System ➔ Language and Style**, it stays. Its stylesheets carry a version that changes with every image and `apk upgrade`, so the browser does not keep old ones ([#173](../../../issues/173)). Needs only LuCI: it can be installed alone on any OpenWrt 25.12, without the travel functions; it then changes the look only and keeps LuCI's menu.
 
 **Remove:** choose another theme first, then `apk del luci-theme-controlroom`.
 

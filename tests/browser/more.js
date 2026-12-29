@@ -31,4 +31,12 @@ module.exports = async ({ go, check, text, shot, ev, click, sleep, dialogs, sh }
 	console.log('     apply:', await modal('/^Save & Apply/')); await sleep(7000);
 	check(sh('uci -q get travelwrt.switch.wait_ntp || echo -') === '0', 'slide switch form: live after the apply');
 	sh('uci set luci.main.mediaurlbase=/luci-static/controlroom; uci commit luci');
+	// the theme without the app (#317): LuCI's own menu, no view switch, whatever the browser remembers
+	sh('mv /www/luci-static/resources/travelwrt/menu-easy.js /tmp/menu-easy.js');
+	await ev(`localStorage.setItem('travelwrt-mode', 'easy')`); await go('admin/status/overview'); await sleep(1500);
+	const menu = await ev(`document.querySelector('#topmenu').innerText`);
+	check(/Status/i.test(menu) && /System/i.test(menu) && !/Advanced view/i.test(menu), 'theme alone: LuCI menu: ' + menu.replace(/\n/g, ' '));
+	check(await ev(`(() => { const a = document.getElementById('travelwrt-mode'); return !a || !a.offsetParent; })()`), 'theme alone: no view switch');
+	await shot('theme-alone');
+	sh('mv /tmp/menu-easy.js /www/luci-static/resources/travelwrt/menu-easy.js');
 };
